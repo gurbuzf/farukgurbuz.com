@@ -1,33 +1,18 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, IBM_Plex_Mono } from "next/font/google";
+import Image from "next/image";
+import Link from "next/link";
+import { Inter } from "next/font/google";
 import "./globals.css";
-import { cn } from "@/lib/utils";
-import { AtlasProvider } from "@/lib/atlas-provider";
-import { AtlasShell } from "@/components/layout/atlas-shell";
-import { JsonLd } from "@/components/seo/json-ld";
 
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
+const inter = Inter({ variable: "--font-inter", subsets: ["latin", "latin-ext"] });
 
-const ibmPlexMono = IBM_Plex_Mono({
-  variable: "--font-ibm-plex-mono",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-});
-
-const SITE_NAME = "Faruk Gürbüz — Water Resources Engineer & Geospatial Data Scientist";
+const SITE_NAME = "Faruk Gürbüz — Water Resources Engineer";
 const SITE_DESCRIPTION =
-  "Personal website of Faruk Gürbüz — Water Resources Engineer and Geospatial Data Scientist. Explore interactive hydrology simulations, GIS tools, watershed delineation, dam flood routing, and peer-reviewed publications in water resources engineering.";
+  "Faruk Gürbüz is a water resources engineer and geospatial data scientist working on flood forecasting, hydrological modeling, remote sensing and machine learning.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://farukgurbuz.com"),
-  title: {
-    default: SITE_NAME,
-    template: "%s | Faruk Gürbüz",
-  },
+  title: { default: SITE_NAME, template: "%s — Faruk Gürbüz" },
   description: SITE_DESCRIPTION,
   keywords: [
     "Faruk Gürbüz",
@@ -35,40 +20,15 @@ export const metadata: Metadata = {
     "water resources engineer",
     "geospatial data scientist",
     "hydrology",
-    "GIS",
-    "watershed delineation",
-    "dam flood routing",
-    "D8 flow routing",
+    "flood forecasting",
     "hydrological modeling",
-    "interactive hydrology",
-    "reservoir hydraulics",
-    "spillway discharge",
-    "rational method",
-    "synthetic hydrograph",
-    "level pool routing",
-    "Iowa flood center",
-    "su kaynakları mühendisi",
-    "coğrafi bilgi sistemleri",
-    "hidroloji",
-    "taşkın öteleme",
+    "machine learning",
+    "remote sensing",
+    "GIS",
   ],
   authors: [{ name: "Faruk Gürbüz", url: "https://farukgurbuz.com" }],
   creator: "Faruk Gürbüz",
-  publisher: "Faruk Gürbüz",
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
-  alternates: {
-    canonical: "/",
-  },
+  alternates: { canonical: "/" },
   openGraph: {
     title: SITE_NAME,
     description: SITE_DESCRIPTION,
@@ -76,44 +36,78 @@ export const metadata: Metadata = {
     siteName: "Faruk Gürbüz",
     locale: "en_US",
     type: "website",
-    images: [
-      {
-        url: "/opengraph-image",
-        width: 1200,
-        height: 630,
-        alt: "Faruk Gürbüz — Water Resources Engineer & Geospatial Data Scientist",
-      },
-    ],
   },
-  twitter: {
-    card: "summary_large_image",
-    title: SITE_NAME,
-    description: SITE_DESCRIPTION,
-    images: ["/opengraph-image"],
-  },
-  // Uncomment and add your verification codes after registering with each console:
-  // verification: {
-  //   google: "YOUR_GOOGLE_SEARCH_CONSOLE_VERIFICATION_CODE",
-  //   yandex: "YOUR_YANDEX_VERIFICATION_CODE",
-  // },
+  twitter: { card: "summary_large_image", title: SITE_NAME, description: SITE_DESCRIPTION },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": "https://farukgurbuz.com/#person",
+    name: "Faruk Gürbüz",
+    alternateName: "Faruk Gurbuz",
+    url: "https://farukgurbuz.com",
+    image: "https://farukgurbuz.com/images/faruk.jpg",
+    jobTitle: "Water Resources Engineer",
+    description: SITE_DESCRIPTION,
+    knowsAbout: ["Hydrology", "Water Resources Engineering", "Flood Forecasting", "GIS", "Remote Sensing", "Machine Learning"],
+    sameAs: [
+      "https://scholar.google.com/citations?user=CVfKPpUAAAAJ",
+      "https://orcid.org/0000-0002-5596-667X",
+      "https://github.com/gurbuzf",
+      "https://www.linkedin.com/in/faruk-gurbuz",
+    ],
+    alumniOf: [
+      { "@type": "CollegeOrUniversity", name: "University of Iowa" },
+      { "@type": "CollegeOrUniversity", name: "Istanbul Technical University" },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://farukgurbuz.com/#website",
+    url: "https://farukgurbuz.com",
+    name: "Faruk Gürbüz",
+    author: { "@id": "https://farukgurbuz.com/#person" },
+  },
+];
+
+const nav = [
+  { href: "/#work", label: "Work" },
+  { href: "/#research", label: "Research" },
+  { href: "/#contact", label: "Contact" },
+];
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={cn("h-full", "antialiased", spaceGrotesk.variable, ibmPlexMono.variable, "font-display")}
-      suppressHydrationWarning
-    >
-      <body className="min-h-full flex flex-col bg-[var(--desk)]">
-        <JsonLd />
-        <AtlasProvider>
-          <AtlasShell>{children}</AtlasShell>
-        </AtlasProvider>
+    <html lang="en" className={inter.variable}>
+      <body className="font-sans">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+        />
+        <header className="fixed inset-x-0 top-0 z-50 border-b border-black/5 bg-white/70 backdrop-blur-xl backdrop-saturate-150">
+          <nav className="mx-auto flex h-12 max-w-5xl items-center justify-between px-6 text-[12px] tracking-tight">
+            <Link href="/" aria-label="Faruk Gürbüz — home" className="transition-opacity hover:opacity-70">
+              <Image src="/images/logo-mark.png" alt="" width={21} height={28} preload />
+            </Link>
+            <div className="flex items-center gap-5 sm:gap-8">
+              {nav.map((item) => (
+                <Link key={item.href} href={item.href} className="text-ink/80 transition-colors hover:text-ink">
+                  {item.label}
+                </Link>
+              ))}
+              <a
+                href="/2026_farukgurbuz_CV.pdf"
+                className="rounded-full bg-ink px-3 py-1 text-white transition-opacity hover:opacity-80"
+              >
+                CV
+              </a>
+            </div>
+          </nav>
+        </header>
+        <main>{children}</main>
       </body>
     </html>
   );

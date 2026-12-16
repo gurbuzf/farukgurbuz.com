@@ -6,7 +6,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 This is the source for farukgurbuz.com. It was modernized from a Vite + React + Tailwind site to **Next.js (App Router, TypeScript, Tailwind CSS, `src/` layout)**.
 
-- **`src/app/`** — App Router pages/layouts (`layout.tsx`, `page.tsx`, `globals.css`).
+- **`src/app/`** — App Router pages/layouts (`layout.tsx`, `page.tsx`, `publications/`, `globals.css`).
+- **`src/content/`** — site content as typed data.
 - **`public/`** — static assets.
 
 Important: this project was scaffolded with a recent/pre-release Next.js version (currently 16.x on Turbopack) that has breaking changes vs. older Next.js conventions in training data. Per `AGENTS.md` at the repo root: **check `node_modules/next/dist/docs/` for the current API/conventions before writing Next.js code**, and heed any deprecation notices.
@@ -29,5 +30,6 @@ There is no test suite configured yet.
 
 ## Content status
 
-- **CV — Skills (`src/content/cv.ts`, `src/components/cv/skills-rail.tsx`)**: skill entries are name-only (`{ label }`). There is no proficiency-level indicator (no bars, no Expert/Proficient legend) — don't reintroduce a `level` field or the legend row without an explicit request.
-- **Travels (`src/content/trips.ts`)**: only one entry (`istanbul`) exists right now as a placeholder. The other five trips (Iowa City, Houston, Erzurum, Bonn → The Hague, Bozkurt) were intentionally removed until real trip content/photos are ready — see `CONTENT-GUIDE.md` (git-ignored, local-only) for how to add trips back.
+See `AGENTS.md` for the site structure, content files and design system (redesigned Dec 2026 as a minimalist scroll-story site; the hydrology lab, interactive CV page and travels/notes/projects content were removed).
+
+- **Skills (`src/content/cv.ts`)**: skill entries are name-only (`{ label }`). Don't reintroduce a proficiency `level` field or legend without an explicit request.
