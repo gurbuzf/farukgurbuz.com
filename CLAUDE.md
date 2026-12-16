@@ -28,6 +28,8 @@ There is no test suite configured yet.
 - The pre-migration Vite repository that used to be preserved under `_old_archive/` has been removed — all content has been migrated into `src/`. It's still recoverable from git history if ever needed.
 - The repo's remote is `gurbuzf/farukgurbuz.com` on GitHub, `main` branch (a `gh-pages` branch also exists from the old deploy setup — check whether it's still needed once the new hosting/deploy approach is decided).
 
+- **SEO**: Google Search Console ownership is already verified outside the codebase (no meta tag needed); other consoles' codes would go in `metadata.verification` in `src/app/layout.tsx`.
+
 ## Content status
 
 See `AGENTS.md` for the site structure, content files and design system (redesigned Dec 2026 as a minimalist scroll-story site; the hydrology lab, interactive CV page and travels/notes/projects content were removed).
