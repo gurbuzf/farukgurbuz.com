@@ -145,7 +145,7 @@ export default function HomePage() {
               Connect on LinkedIn
             </a>
             <a
-              href="/2026_farukgurbuz_CV.pdf"
+              href="/farukgurbuz_CV.pdf"
               download
               className="rounded-full px-7 py-3 text-[17px] text-action ring-1 ring-action/40 transition-colors hover:bg-action/5"
             >
