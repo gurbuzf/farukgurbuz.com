@@ -43,3 +43,12 @@ next-env.d.ts
 # local-only docs
 /CONTENT-GUIDE.md
 *.zip
+
+# LaTeX build output (the published PDF is public/farukgurbuz_CV.pdf, built by CI)
+/cv/*.aux
+/cv/*.log
+/cv/*.out
+/cv/*.fls
+/cv/*.fdb_latexmk
+/cv/*.synctex.gz
+/cv/main.pdf

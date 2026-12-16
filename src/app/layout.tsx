@@ -99,7 +99,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                 </Link>
               ))}
               <a
-                href="/2026_farukgurbuz_CV.pdf"
+                href="/farukgurbuz_CV.pdf"
                 className="rounded-full bg-ink px-3 py-1 text-white transition-opacity hover:opacity-80"
               >
                 CV
