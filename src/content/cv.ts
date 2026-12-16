@@ -10,6 +10,8 @@ export type TimelineEntry = {
   emphasized: boolean;
   meta: Bilingual;
   title?: Bilingual;
+  /** One generic line shown on the home page; `bullets` keep the CV-level detail. */
+  summary?: Bilingual;
   bullets?: Bilingual[];
   text?: Bilingual;
   links?: TimelineLink[];
@@ -45,6 +47,7 @@ export const timeline: TimelineEntry[] = [
       en: "Engineer — Turkish Water Institute (SUEN)",
       tr: "Mühendis — Türkiye Su Enstitüsü (SUEN)",
     },
+    summary: { en: "Remote sensing, GIS and informatics for hydrological and agricultural analysis.", tr: "Hidrolojik ve tarımsal analizler için uzaktan algılama, CBS ve bilişim." },
     bullets: [
       {
         en: "Remote sensing for hydrological & agricultural analysis; WaPOR-based evapotranspiration assessments",
@@ -93,6 +96,7 @@ export const timeline: TimelineEntry[] = [
       en: "Engineer — Turkish State Hydraulic Works (DSİ)",
       tr: "Mühendis — Devlet Su İşleri (DSİ)",
     },
+    summary: { en: "Flood early warning, streamflow monitoring and geospatial analysis at national scale.", tr: "Ulusal ölçekte taşkın erken uyarı, akım gözlemi ve mekansal analiz." },
     bullets: [
       {
         en: "Coordinated nationwide studies for an observation-based flood early warning system",
@@ -131,6 +135,7 @@ export const timeline: TimelineEntry[] = [
       en: "Research Assistant — IIHR Hydroscience & Engineering, University of Iowa",
       tr: "Araştırma Görevlisi — IIHR Hydroscience & Engineering, Iowa Üniversitesi",
     },
+    summary: { en: "Hydrological modeling and machine learning for flood forecasting.", tr: "Taşkın tahmini için hidrolojik modelleme ve makine öğrenmesi." },
     bullets: [
       {
         en: "Hydrological modeling for flood prediction — physically based and data-driven",
@@ -186,6 +191,7 @@ export const timeline: TimelineEntry[] = [
       en: "Researcher — Erzurum Technical University",
       tr: "Araştırmacı — Erzurum Teknik Üniversitesi",
     },
+    summary: { en: "Statistical analysis of rainfall and floods.", tr: "Yağış ve taşkınların istatistiksel analizi." },
     bullets: [
       {
         en: "Rainfall and flood frequency analysis on historical observations",

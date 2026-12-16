@@ -28,6 +28,14 @@ const nextConfig: NextConfig = {
   // Enforce trailing slash consistency for canonical URLs
   trailingSlash: false,
 
+  // Old routes from the previous site design, kept so existing links still land somewhere.
+  async redirects() {
+    return [
+      { source: "/lab", destination: "/", permanent: true },
+      { source: "/cv", destination: "/2026_farukgurbuz_CV.pdf", permanent: true },
+    ];
+  },
+
   // Security + performance headers on every route
   async headers() {
     return [
