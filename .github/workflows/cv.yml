@@ -1,0 +1,40 @@
+# Compiles cv/main.tex. On main it publishes the result as the site's CV (public/farukgurbuz_CV.pdf);
+# on pull requests it only checks the CV builds and attaches the PDF for review.
+name: Build CV
+
+on:
+  push:
+    branches: [main]
+    paths: ["cv/**"]
+  pull_request:
+    paths: ["cv/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compile LaTeX
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: main.tex
+          working_directory: cv
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cv-pdf
+          path: cv/main.pdf
+
+      - name: Commit the PDF
+        if: github.event_name != 'pull_request'
+        run: |
+          cp cv/main.pdf public/farukgurbuz_CV.pdf
+          git config user.name "github-actions[bot]"
+          git config user.email "41898732+github-actions[bot]@users.noreply.github.com"
+          git add public/farukgurbuz_CV.pdf
+          git diff --cached --quiet || { git commit -m "chore: rebuild CV PDF from cv/main.tex"; git push; }

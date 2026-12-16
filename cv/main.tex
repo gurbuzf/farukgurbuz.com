@@ -1,0 +1,485 @@
+
+\documentclass[a4paper,11pt]{article}
+
+% Package imports
+\usepackage{latexsym}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{ragged2e}
+\usepackage[empty]{fullpage}
+\usepackage{wrapfig}
+\usepackage{lipsum}
+\usepackage{tabularx}
+\usepackage{titlesec}
+\usepackage{geometry}
+\usepackage{marvosym}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{multicol}
+\usepackage{graphicx}
+\usepackage{cfr-lm}
+\usepackage[T1]{fontenc}
+\usepackage{fontawesome5}
+\usepackage{tikz}
+
+% Color definitions
+\definecolor{darkblue}{RGB}{0,0,139}
+
+% Page layout
+\setlength{\multicolsep}{0pt} 
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\geometry{left=1.4cm, top=0.8cm, right=1.2cm, bottom=1cm}
+\setlength{\footskip}{5pt} % Addressing fancyhdr warning
+
+% Hyperlink setup (moved after fancyhdr to address warning)
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=darkblue,
+    filecolor=darkblue,
+    urlcolor=darkblue,
+}
+
+% Custom box settings
+\usepackage[most]{tcolorbox}
+\tcbset{
+    frame code={},
+    center title,
+    left=0pt,
+    right=0pt,
+    top=0pt,
+    bottom=0pt,
+    colback=gray!20,
+    colframe=white,
+    width=\dimexpr\textwidth\relax,
+    enlarge left by=-2mm,
+    boxsep=4pt,
+    arc=0pt,outer arc=0pt,
+}
+
+% URL style
+\urlstyle{same}
+
+% Text alignment
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Section formatting
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-7pt}]
+
+% Custom commands
+\newcommand{\resumeItem}[2]{
+  \item{
+    \textbf{#1}{\hspace{0.5mm}#2 \vspace{-0.5mm}}
+  }
+}
+
+\newcommand{\resumePOR}[3]{
+\vspace{0.5mm}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+        \textbf{#1}\hspace{0.3mm}#2 & \textit{\small{#3}} 
+    \end{tabular*}
+    \vspace{-2mm}
+}
+
+\newcommand{\resumeSubheading}[4]{
+\vspace{0.5mm}\item
+    \begin{tabular*}{0.98\textwidth}[t]{l@{\extracolsep{\fill}}r}
+        \textbf{#1} & \textit{\footnotesize{#4}} \\
+        \textit{\footnotesize{#3}} &  \footnotesize{#2}\\
+    \end{tabular*}
+    \vspace{-2.4mm}
+}
+
+\newcommand{\resumeProject}[4]{
+\vspace{0.5mm}\item
+    \begin{tabular*}{0.98\textwidth}[t]{l@{\extracolsep{\fill}}r}
+        \textbf{#1} & \textit{\footnotesize{#3}} \\
+        \footnotesize{\textit{#2}} & \footnotesize{#4}
+    \end{tabular*}
+    \vspace{-2.4mm}
+}
+
+\newcommand{\resumeSubItem}[2]{\resumeItem{#1}{#2}\vspace{-4pt}}
+
+\renewcommand{\labelitemi}{$\vcenter{\hbox{\tiny$\bullet$}}$}
+\renewcommand{\labelitemii}{$\vcenter{\hbox{\tiny$\circ$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=*,labelsep=1mm]}
+\newcommand{\resumeHeadingSkillStart}{\begin{itemize}[leftmargin=*,itemsep=1.7mm, rightmargin=2ex]}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=*,labelsep=1mm,itemsep=0.5mm]}
+
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}\vspace{2mm}}
+\newcommand{\resumeHeadingSkillEnd}{\end{itemize}\vspace{-2mm}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-2mm}}
+\newcommand{\cvsection}[1]{%
+\vspace{2mm}
+\begin{tcolorbox}
+    \textbf{\large #1}
+\end{tcolorbox}
+    \vspace{-4mm}
+}
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}%
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}%
+\newcolumntype{C}{>{\centering\arraybackslash}X}%
+
+% Commands for icon sizing and positioning
+\newcommand{\socialicon}[1]{\raisebox{-0.05em}{\resizebox{!}{1em}{#1}}}
+% Google Scholar icon: Font Awesome Free 6.7.2 "google-scholar" (CC BY 4.0, fontawesome.com),
+% redrawn in TikZ because the fontawesome5 package predates it.
+\newcommand{\faGoogleScholar}{\tikz\fill (0.7635,0.4170) .. controls (0.7635,0.4170) and (0.7635,0.4168) .. (0.7637,0.4168) .. controls (0.7816,0.3789) and (0.7918,0.3365) .. (0.7918,0.2918) .. controls (0.7916,0.1307) and (0.6611,0.0000) .. (0.5000,0.0000) .. controls (0.3389,0.0000) and (0.2084,0.1307) .. (0.2084,0.2916) .. controls (0.2084,0.3363) and (0.2186,0.3787) .. (0.2365,0.4166) -- (0.2365,0.4166) .. controls (0.2398,0.4236) and (0.2436,0.4307) .. (0.2475,0.4375) .. controls (0.2561,0.4523) and (0.2658,0.4662) .. (0.2768,0.4791) .. controls (0.3303,0.5428) and (0.4105,0.5832) .. (0.5002,0.5832) .. controls (0.5658,0.5832) and (0.6264,0.5615) .. (0.6752,0.5248) .. controls (0.6930,0.5113) and (0.7092,0.4961) .. (0.7236,0.4789) .. controls (0.7346,0.4660) and (0.7443,0.4520) .. (0.7529,0.4373) .. controls (0.7568,0.4307) and (0.7604,0.4236) .. (0.7637,0.4168) -- cycle (0.8150,0.4537) .. controls (0.7562,0.5678) and (0.6373,0.6459) .. (0.5000,0.6459) .. controls (0.3627,0.6459) and (0.2437,0.5678) .. (0.1850,0.4537) -- (0.0000,0.6041) -- (0.5000,1.0000) -- (1.0000,0.6041) -- (0.8150,0.4535) -- cycle;}
+
+% Font options
+\newcommand{\headerfonti}{\fontfamily{phv}\selectfont} % Helvetica-like (similar to Arial/Calibri)
+\newcommand{\headerfontii}{\fontfamily{ptm}\selectfont} % Times-like (similar to Times New Roman)
+\newcommand{\headerfontiii}{\fontfamily{ppl}\selectfont} % Palatino (elegant serif)
+\newcommand{\headerfontiv}{\fontfamily{pbk}\selectfont} % Bookman (readable serif)
+\newcommand{\headerfontv}{\fontfamily{pag}\selectfont} % Avant Garde-like (similar to Trebuchet MS)
+\newcommand{\headerfontvi}{\fontfamily{cmss}\selectfont} % Computer Modern Sans Serif
+\newcommand{\headerfontvii}{\fontfamily{qhv}\selectfont} % Quasi-Helvetica (another Arial/Calibri alternative)
+\newcommand{\headerfontviii}{\fontfamily{qpl}\selectfont} % Quasi-Palatino (another elegant serif option)
+\newcommand{\headerfontix}{\fontfamily{qtm}\selectfont} % Quasi-Times (another Times New Roman alternative)
+\newcommand{\headerfontx}{\fontfamily{bch}\selectfont} % Charter (clean serif font)
+
+\begin{document}
+\headerfontiii
+
+% Header
+\begin{center}
+    {\Huge\textbf{Faruk Gürbüz}}
+\end{center}
+\vspace{-6mm}
+
+\begin{center}
+    \small{
+    \href{https://www.farukgurbuz.com/}{farukgurbuz.com}
+    }
+\end{center}
+\vspace{-6mm}
+
+\begin{center}
+    \small{
+    \socialicon{\faLinkedin} \href{https://www.linkedin.com/in/faruk-gurbuz/}{faruk-gurbuz} | 
+    \socialicon{\faGithub} \href{https://github.com/gurbuzf}{gurbuzf} | 
+    \socialicon{\faGoogleScholar} \href{https://scholar.google.com/citations?user=CVfKPpUAAAAJ}{Google Scholar} 
+    }
+\end{center}
+\vspace{-6mm}
+\begin{center}
+    \small{İstanbul, Türkiye}
+\end{center}
+
+\vspace{-4mm}
+
+% \section{\textbf{Objective}}
+\section{\textbf{About}}
+\vspace{1mm}
+\small{
+
+% FOR ACADEMY
+% Seeking a PhD position to conduct research in hydrological modeling and disaster risk management, with a focus on integrating flood forecasting, AI/ML, big data analytics, GIS, and remote sensing. Particularly interested in advancing research at the intersection of environmental data science and decision support systems for early warning and climate-resilient planning.
+% FOR JOB
+% Seeking a PhD position where I can apply my experience and interest in modeling, AI/ML, big data analytics, GIS, and remote sensing to develop data-driven solutions with real-world impact.
+I have a multidisciplinary background in data science, geospatial technologies, environmental modeling, and data visualization. My experience includes designing analytical workflows in Python, working extensively with satellite and spatial datasets, and developing tools and insights that support data-driven decision-making and strategic planning. 
+%\textbf{Available from January 2026.}
+
+% In addition to technical roles, I’ve been actively involved in planning, coordination, and reporting processes, contributing to project execution and communication. I enjoy supporting efforts that bridge domain expertise with practical outcomes.
+
+}
+\vspace{-2mm}
+
+
+\section{\textbf{Education}}
+\vspace{-0.4mm}
+\resumeSubHeadingListStart
+    \resumeSubheading
+    {The University of Iowa}{Iowa City IA, USA}
+    {Master of Science - \href{https://engineering.uiowa.edu/cee/graduate-program/water-and-environment}{Civil and Environmental Engineering (Water Resources)}}{January 2019 - December 2020}
+    \resumeItemListStart
+    \item GPA: 3.61/4.00
+    \item Thesis Title: \emph{Exploration of Flood Forecasting and Flood Mitigation}
+            % \item Committee Members: 
+            % 	\subitem Ricardo Mantilla, PhD (Thesis Advisor)  \
+            % 	\subitem Witold Krajewski, PhD \ 
+            % 	\subitem Shaoping Xiao, PhD \ 
+            % 	\subitem Larry Weber, PhD
+    \resumeItemListEnd
+    \vspace{1mm}
+    
+    \resumeSubheading
+    {Rice University}{Houston TX, USA}
+    {ESL \href{https://esl.rice.edu/}{English as a Second Language}}{April 2018 - September 2018}
+    \vspace{1mm}
+    
+    \resumeSubheading
+    {İstanbul Technical University}{İstanbul, Türkiye}
+    {Bachelor of Science - \href{http://insmuh.itu.edu.tr/}{Civil Engineering}} {September 2011 - February 2016}
+    \resumeItemListStart
+    \item GPA: 3.19/4.00
+    \item Completed degree with Honors in 3.5 years (early graduation)
+    \resumeItemListEnd
+    \vspace{1mm}
+\resumeSubHeadingListEnd
+    \vspace{-6mm}
+
+\section{\textbf{Experience}}
+\vspace{-0.4mm}
+  \resumeSubHeadingListStart
+    % \resumeSubheading
+    %   {{University of Iowa, IIHR-Hydroscience\&Engineering [\href{https://www.companya.com}{\faIcon{globe}}]}}{City, Country}
+    %   {Research Assistant}{January 2019 - December 2020}
+    %   \resumeItemListStart
+    %     \item Developed [specific achievement] achieving [specific metric] in [specific area]
+    %     \item Implemented [technology/method], enhancing [specific aspect] by [specific percentage]
+    %     \item Conducted analysis on [specific data], identifying [key findings]
+    %     \item Presented findings at [specific event], receiving [specific recognition]
+    %   \resumeItemListEnd 
+ \resumeSubheading
+      {{Turkish Water Institute (SUEN) [\href{https://www.suen.gov.tr/}{\faIcon{globe}}]}}{İstanbul, Türkiye}
+      {Engineer}{January 2024 - present}
+      \resumeItemListStart
+        \item Remote sensing, GIS and informatics for hydrological and agricultural analysis
+        \item Scalable geospatial data workflows built with Python and open-source tools
+        \item Maps, visualizations and editorial reviews that support data-informed decision-making
+      \resumeItemListEnd 
+      
+  \resumeSubheading
+      {{Turkish State Hydraulic Works (DSI) [\href{https://www.dsi.gov.tr/}{\faIcon{globe}}]}}{Ankara, Türkiye}
+      {Engineer}{February 2021 - December 2023}
+      \resumeItemListStart
+        \item Flood early warning, streamflow monitoring and geospatial analysis at national scale
+        \item Coordinated nationwide studies and reporting; built in-house tools for watershed and data analysis
+        \item Delivered workshops and technical talks on hydrological modeling, flood early warning and GIS
+      \resumeItemListEnd 
+      
+  \resumeSubheading
+      {{University of Iowa, IIHR-Hydroscience\&Engineering [\href{https://www.iihr.uiowa.edu/}{\faIcon{globe}}]}}{Iowa City IA, USA}
+      {Research Assistant}{January 2019 - February 2021}
+      \resumeItemListStart
+        \item Hydrological modeling and machine learning for flood forecasting
+        \item Physically based and data-driven models, developed and evaluated at scale on HPC clusters
+      \resumeItemListEnd 
+      
+  \resumeSubheading
+    {Erzurum Technical University [\href{https://erzurum.edu.tr}{\faIcon{globe}}]}{Erzurum, Türkiye}
+    {Researcher}{March 2017 - March 2018}
+    \resumeItemListStart
+        \item Statistical analysis of rainfall and floods
+        \item TÜBİTAK-funded research on multivariate flood frequency analysis using copulas (Euphrates Basin, Grant 115Y673)
+    \resumeItemListEnd
+  \resumeSubHeadingListEnd
+\vspace{-6mm}
+
+
+\section{\textbf{Skills}}
+\vspace{-0.4mm}
+ \resumeHeadingSkillStart
+%   \resumeSubItem{Programming Languages:}
+%     {Language 1, Language 2, Language 3, Language 4, Language 5}
+%   \resumeSubItem{Web Technologies:}
+%     {Technology 1, Technology 2, Technology 3, Technology 4, Technology 5}
+%   \resumeSubItem{Database Systems:}
+%     {Database 1, Database 2, Database 3}
+%   \resumeSubItem{Data Science \& Machine Learning:}
+%     {Tool 1, Tool 2, Tool 3, Tool 4, Tool 5, Tool 6}
+% \resumeSubItem{Cloud Technologies:}
+%     {Cloud Platform 1, Cloud Platform 2, Cloud Platform 3}
+%   \resumeSubItem{DevOps \& Version Control:}
+%     {Tool 1, Tool 2, Tool 3, Tool 4, Tool 5}
+%   \resumeSubItem{Specialized Area:}
+%     {Skill 1, Skill 2, Skill 3, Skill 4}
+%   \resumeSubItem{Mathematical \& Statistical Tools:}
+%     {Tool 1, Tool 2, Tool 3, Tool 4, Tool 5}
+%   \resumeSubItem{Other Tools \& Technologies:}
+%     {Tool 1, Tool 2, Tool 3, Tool 4, Tool 5}
+%   \resumeSubItem{Research Skills:}{Skill 1, Skill 2, Skill 3, Skill 4, Skill 5, Skill 6}
+
+    \resumeSubItem{Programming Languages:}
+    {Python, JavaScript}
+    
+    \resumeSubItem{Web Technologies:}
+    {CSS3, Bootstrap, Tailwind CSS}
+    
+    \resumeSubItem{Markup \& Typesetting:}
+    {LaTeX, Markdown, HTML5}
+    
+    \resumeSubItem{Operating Systems:}
+    {Windows, Linux}
+    
+    \resumeSubItem{Database Systems:}
+    {PostgreSQL}
+    
+    \resumeSubItem{Data Science \& Machine Learning:}
+    {TensorFlow, scikit-learn, pandas, NumPy, Matplotlib}
+    
+    \resumeSubItem{High-Performance Computing:}
+    {HPC, Parallel Computing, Job Scheduling, Bash Scripting}
+    
+    \resumeSubItem{DevOps \& Version Control:}
+    {Git, Docker, GitHub}
+    
+    \resumeSubItem{Geographic Information Systems (GIS):}
+    {Desktop GIS: QGIS, ArcGIS | Web GIS: Leaflet | Geospatial Libraries: GDAL, PyProj, Rasterio, PyQGIS, geopandas}
+    
+    \resumeSubItem{Remote Sensing:}
+    {Google Earth Engine}
+
+    \resumeSubItem{Design \& Prototyping:}
+      {Figma, Adobe Illustrator, Adobe Premiere Pro, Adobe InDesign, Inkscape}
+  
+    \resumeSubItem{Languages:}
+    {English (Fluent), Turkish (Native)}
+
+    \resumeSubItem{Other Tools \& Technologies:}
+    {VS Code, Jupyter Notebook, Mendeley}
+    
+
+ \resumeHeadingSkillEnd
+ 
+\section{\textbf{Publications} \hfill{}\textcolor{darkblue}{\scriptsize C=Conference, J=Journal, B=Book Chapter, S=In Submission, T=Thesis}}
+\vspace{0.2mm}
+\small{
+\begin{enumerate}[leftmargin=*, labelsep=0.5em, align=left, widest={[\textbf{S.1}]}, itemindent=0em, label={\textbf{[\arabic*]}]}]
+\item [\textbf{[S.1]}] Mantilla R., Barco J., Mehboob M. S., Lewkebandara K., Perez G., {\bf Gurbuz F.}, Xiao S. (2025). \href{https://doi.org/10.2139/ssrn.5555228}{\textbf{Interpolation vs. Extrapolation in Flood Forecasting: Exploring the Predictive Capability of Conceptual and Machine Learning Tools in Non-Stationary Scenarios}}. Manuscript submitted for publication in \textit{Hydrology and Earth System Sciences (HESS)}.
+\item [\textbf{[J.6]}] Tofighi S., {\bf Gurbuz F.}, Mantilla R., Xiao S. (2025). \href{https://doi.org/10.3390/app152111656}{\textbf{Advancing Machine Learning-Based Streamflow Prediction Through Event Greedy Selection, Asymmetric Loss Function, and Rainfall Forecasting Uncertainty}}. \textit{Applied Sciences}.
+\item [\textbf{[J.5]}] Tofighi S., {\bf Gurbuz F.}, Mantilla R., Xiao S. (2025). \href{https://doi.org/10.3390/w17203024}{\textbf{A Data-Driven Framework for Flood Mitigation: Transformer-Based Damage Prediction and Reinforcement Learning for Reservoir Operations}}. \textit{Water}.
+\item [\textbf{[B.1]}] {\bf Gürbüz F.}, Sarıkaya, Akca (2025). \href{https://scholar.google.com/citations?view_op=view_citation&hl=tr&user=CVfKPpUAAAAJ&citation_for_view=CVfKPpUAAAAJ:YsMSGLbcyi4C}{\textbf{The Role of the Çoruh Basin in Sustainable Water Resources Management Practices in Türkiye}}. In \textit{Water, Dams and Energy in Artvin} (Akçağ Publishing), Vol. 1, pp. 363--380. (In Turkish)
+\item [\textbf{[C.3]}] Tofighi S., {\bf Gurbuz F.}, Mantilla R., Xiao S. (2024). \href{https://scholar.google.com/citations?view_op=view_citation&hl=tr&user=CVfKPpUAAAAJ&citation_for_view=CVfKPpUAAAAJ:Y0pCki6q_DkC}{\textbf{Transformer-Based Reinforcement Learning for Flood-Resilient Reservoir Operation}}. \textit{AGU Fall Meeting} (H13Q-1324).
+\item [\textbf{[C.2]}] Mantilla R., Barco J., {\bf Gurbuz F.}, Xiao S., Muñoz D., Lewkebandara K., Sharma V. (2024). \href{https://doi.org/10.5194/egusphere-egu24-13400}{\textbf{Interpolation vs. Extrapolation in Flood Forecasting: Exploring the Predictive Capability of Conceptual and Machine Learning Tools in Non-Stationary Scenarios}}. \textit{EGU24}.
+\item [\textbf{[J.4]}] {\bf Gurbuz F.}, Mudireddy A., Mantilla R., Xiao S. (2024). \href{https://doi.org/10.1016/j.jhydrol.2023.130504}{\textbf{Using a physics-based hydrological model and storm transposition to investigate machine-learning algorithms for streamflow prediction}}. \textit{Journal of Hydrology}.
+\item [\textbf{[C.1]}] Xiao S., Mantilla R., {\bf Gurbuz F.}, Mudireddy A. (2021). \href{https://ui.adsabs.harvard.edu/abs/2021AGUFM.H35D1063X/abstract}{\textbf{The role of AI algorithms in flood prediction and mitigation}}. \textit{AGU Fall Meeting}.
+\item [\textbf{[T]}] {\bf Gurbuz F.} (2020). \href{https://doi.org/10.17077/etd.005670}{\textbf{Exploration of Flood Forecasting and Flood Mitigation}}. M.Sc. Thesis, \textit{The University of Iowa}.
+\item [\textbf{[J.3]}] Tosunoglu F., {\bf Gurbuz F.}, İspirli M. N. (2020). \href{https://doi.org/10.1007/s12665-020-09199-6}{\textbf{Multivariate modeling of flood characteristics using Vine copulas}}. \textit{Environmental Earth Sciences}.
+\item [\textbf{[J.2]}] Tosunoglu F., {\bf Gurbuz F.} (2019). \href{https://doi.org/10.1002/met.1793}{\textbf{Mapping spatial variability of annual rainfall under different return periods in Turkey: The application of various distribution functions and model selection techniques}}. \textit{Meteorological Applications}.
+\item [\textbf{[J.1]}] Tosunoglu F., İspirli M. N., {\bf Gurbuz F.}, Şengül S. (2017). \href{https://doi.org/10.21597/jist.2017.201}{\textbf{Estimation of Missing Streamflow Records in the Euphrates Basin using Flow Duration Curves and Regression Models}}. \textit{Iğdır Univ. J. Inst. Sci. \& Tech.}
+\end{enumerate}
+}
+
+% \section{\textbf{Skills}}
+
+
+
+\section{\textbf{Honors and Awards}}
+\vspace{-0.4mm}
+\resumeSubHeadingListStart
+
+\resumeProject
+  {YLSY Graduate Scholarship}
+  {Turkish Ministry of Education \& Turkish State Hydraulic Works (DSİ)}
+  {August 2017}
+  {{}}
+\resumeItemListStart
+    \item Fully funded graduate study abroad (2018--2021), awarded through a nationally competitive selection
+\resumeItemListEnd
+
+\resumeProject
+  {Graduate Research Fellowship}
+  {Scientific and Technological Research Council of Türkiye (TÜBİTAK)}
+  {March 2017}
+  {{}}
+\resumeItemListStart
+    \item Multivariate flood frequency analysis using copulas, Euphrates Basin (Grant 115Y673)
+\resumeItemListEnd
+
+% \resumeProject
+%   {Competition Achievement}
+%   {Competition Name, Organizing Body}
+%   {Month Year}
+%   {{}[\href{https://competition-link.com}{\textcolor{darkblue}{\faIcon{globe}}}]}
+% \resumeItemListStart
+%   \item Specific achievement or rank in the competition
+%   \item Skills or abilities demonstrated through this achievement
+% \resumeItemListEnd
+\resumeSubHeadingListEnd
+
+\vspace{-6mm}
+\section{\textbf{Additional Experience}}
+\vspace{-0.4mm}
+\resumeSubHeadingListStart
+\resumeProject
+  {\href{https://opengeohub.org/2026/01/29/earth-observation-summer-school-2026/}{Earth Observation Summer School 2026}}
+  {Participant}
+  {17 August 2026 – 21 August 2026}
+  {{}}
+\resumeItemListStart
+  \item Data Science for Earth Observation: hands-on training in Python, R and Julia
+  \item Organized by the \href{https://opengeohub.org/}{OpenGeoHub Foundation} in collaboration with İstanbul Technical University, Faculty of Aeronautics and Astronautics
+\resumeItemListEnd
+
+\resumeProject
+  {2nd Executive Seminar on Water Diplomacy}
+  {Seminar Attendee}
+  {15 April 2024 – 24 April 2024}
+  {{}}
+\resumeItemListStart
+  \item Organized by the Diplomatic Academy of the German Federal Foreign Office; participants selected by competitive interview
+  \item Transboundary river basins, flood and drought risk management, and negotiation in data-scarce regions
+\resumeItemListEnd
+
+
+\resumeProject
+  {Hydrological Advisor of Türkiye at the World Meteorological Organization (WMO)}
+  {Advisor }
+  {September 2022 - September 2023}
+  {{}}
+\resumeItemListStart
+  \item Designated national representative for hydrology within the WMO framework
+\resumeItemListEnd
+
+\resumeProject
+  {Post-Disaster Field Survey – 2021 Bozkurt Flood}
+  {Field Engineer}
+  {August 2021 - September 2021}
+  {{}}
+\resumeItemListStart
+  \item Field assessment after the historic Bozkurt flood: damaged hydraulic structures, floodplain change and sediment transport
+  \item Geospatial data collection and technical documentation to support mitigation planning
+\resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+\vspace{-6mm}
+
+
+% \section{\textbf{Professional Memberships}}
+% \vspace{-0.4mm}
+% \resumeSubHeadingListStart
+% \resumePOR{Professional Organization A}
+%     {, Membership ID: XXXXXXXX}
+%     {Month Year - Present}
+% \resumePOR{Professional Organization B}
+%     {, \href{https://membership-certificate-link.com}{Membership ID: XXXXXXXX}}
+%     {Month Year - Present}
+% \resumePOR{Professional Organization C}
+%     {, \href{https://membership-certificate-link.com}{Membership ID: XXXXXXXX}}
+%     {Month Year - Present}
+
+% \resumeSubHeadingListEnd
+% \vspace{-6mm}
+
+% \section{\textbf{Certifications}}
+% \vspace{-0.2mm}
+% \resumeSubHeadingListStart
+% \resumePOR{}{\href{https://certification-link-a.com}{
+% \textbf{Certification A}
+% }}{Month Year}
+% \resumePOR{}{
+% \textbf{Certifying Body:} {{\href{https://certification-link-b.com}{Certification B}}}}{Month Year}
+% \resumePOR{}{
+% \textbf{Certifying Body:} {{\href{https://certification-link-c.com}{Certification C}}}}{Month Year}
+% \resumePOR{}{\href{https://certification-link-d.com}{
+% \textbf{Certification D}
+% }}{Month Year}
+
+% \resumeSubHeadingListEnd
+% \vspace{-6mm}
+
+\end{document}

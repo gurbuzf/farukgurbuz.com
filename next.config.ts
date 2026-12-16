@@ -32,7 +32,8 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/lab", destination: "/", permanent: true },
-      { source: "/cv", destination: "/2026_farukgurbuz_CV.pdf", permanent: true },
+      { source: "/cv", destination: "/farukgurbuz_CV.pdf", permanent: true },
+      { source: "/2026_farukgurbuz_CV.pdf", destination: "/farukgurbuz_CV.pdf", permanent: true },
     ];
   },
 

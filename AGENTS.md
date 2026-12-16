@@ -19,7 +19,8 @@ farukgurbuz.com is a minimalist personal site: one long home page that tells a s
 - `src/content/cv.ts` — `timeline` (titled entries become the career chapters on the home page), `skillGroups`, `languages`, `contact`.
 - `src/content/publications.ts` — publication groups; the home page shows the first 3 entries of the `JOURNAL` group.
 - Content is stored bilingual (`{ en, tr }`) but only English is rendered, via `en()` from `src/content/types.ts`. There is no language switch or dark-mode toggle right now.
-- CV PDF: `public/2026_farukgurbuz_CV.pdf`. Portrait: `public/images/faruk.jpg`.
+- CV: the source is `cv/main.tex` (pdfLaTeX, from an Overleaf academic CV template, CC BY 4.0). On every push to `main` that touches `cv/`, `.github/workflows/cv.yml` compiles it and commits the result as `public/farukgurbuz_CV.pdf` — don't edit that PDF by hand.
+- Portrait: `public/images/faruk.jpg`.
 
 ## Design system
 
