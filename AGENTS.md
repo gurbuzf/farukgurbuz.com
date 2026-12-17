@@ -10,15 +10,20 @@ farukgurbuz.com is a minimalist personal site: one long home page that tells a s
 
 ## Routes
 
-- `/` (`src/app/page.tsx`) — the story, in order: pinned hero → statement that lights up line by line → portrait → "A career, downstream." (dark) → Research (3 latest journal papers) → Contact.
-- `/publications` (`src/app/publications/page.tsx`) — full publication list.
+The site is English and Turkish. Every page lives under `src/app/[lang]/` (`lang` is `en` or `tr`; anything else 404s).
+
+- `/{lang}` (`src/app/[lang]/page.tsx`) — the story, in order: pinned hero → statement that lights up line by line → portrait → "A career, downstream." (dark) → Research (3 latest journal papers) → Contact.
+- `/{lang}/publications` (`src/app/[lang]/publications/page.tsx`) — full publication list.
+- `src/app/[lang]/site-header.tsx` — the fixed header with the EN/TR switch; each page renders it with its own path so the switch stays on the same page.
+- `src/proxy.ts` redirects un-prefixed paths (`/`, `/publications`) to a language: the `lang` cookie if set (saved whenever a localized page is served, so a visitor's switch sticks), else the browser's `Accept-Language`, else English.
 - `/lab` and `/cv` no longer exist; `next.config.ts` redirects them (`/lab` → `/`, `/cv` → the CV PDF). The hydrology lab was removed for good — don't bring it back without an explicit request.
 
 ## Content
 
 - `src/content/cv.ts` — `timeline` (titled entries become the career chapters on the home page), `skillGroups`, `languages`, `contact`.
 - `src/content/publications.ts` — publication groups; the home page shows the first 3 entries of the `JOURNAL` group.
-- Content is stored bilingual (`{ en, tr }`) but only English is rendered, via `en()` from `src/content/types.ts`. There is no language switch or dark-mode toggle right now.
+- `src/content/ui.ts` — interface text (headings, buttons, metadata) for each language. Add a string to both `en` and `tr`.
+- Content is stored bilingual (`{ en, tr }`) and rendered with `pick(field, lang)` from `src/content/types.ts`; plain strings (names, journal titles) are shared. The CV PDF is English only. There is no dark-mode toggle.
 - CV: the source is `cv/main.tex` (pdfLaTeX, from an Overleaf academic CV template, CC BY 4.0). On every push to `main` that touches `cv/`, `.github/workflows/cv.yml` compiles it and commits the result as `public/farukgurbuz_CV.pdf` — don't edit that PDF by hand.
 - Portrait: `public/images/faruk.jpg`.
 

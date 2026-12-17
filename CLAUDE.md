@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 This is the source for farukgurbuz.com. It was modernized from a Vite + React + Tailwind site to **Next.js (App Router, TypeScript, Tailwind CSS, `src/` layout)**.
 
-- **`src/app/`** — App Router pages/layouts (`layout.tsx`, `page.tsx`, `publications/`, `globals.css`).
+- **`src/app/`** — App Router; pages and the root layout live under `[lang]/` (English and Turkish), plus `globals.css` and metadata routes. `src/proxy.ts` picks the language.
 - **`src/content/`** — site content as typed data.
 - **`public/`** — static assets.
 
@@ -28,7 +28,7 @@ There is no test suite configured yet.
 - The pre-migration Vite repository that used to be preserved under `_old_archive/` has been removed — all content has been migrated into `src/`. It's still recoverable from git history if ever needed.
 - The repo's remote is `gurbuzf/farukgurbuz.com` on GitHub, `main` branch (a `gh-pages` branch also exists from the old deploy setup — check whether it's still needed once the new hosting/deploy approach is decided).
 
-- **SEO**: Google Search Console ownership is already verified outside the codebase (no meta tag needed); other consoles' codes would go in `metadata.verification` in `src/app/layout.tsx`.
+- **SEO**: Google Search Console ownership is already verified outside the codebase (no meta tag needed); other consoles' codes would go in `metadata.verification` in `src/app/[lang]/layout.tsx`.
 
 ## Content status
 
